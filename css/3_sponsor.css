@@ -1,92 +1,350 @@
-*{
-    font-family: "Rasa", serif;
-    font-style: normal;
- 
-    margin:0; 
-    padding:0;
-    box-sizing: border-box;
-    outline: none; 
-    border:none;
-    text-decoration: none;
- }
 
-h1{
-    background: linear-gradient(90deg, #DFAAC3 24.34%, #F1C9DB 41.54%, #D3B9E8 64.8%, #997DC3 75.56%);
+/* ========================================
+   BASE STYLING
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Rasa", serif;
+    background:
+        radial-gradient(ellipse at 16% 20%, #653a91 0%, transparent 46%),
+        radial-gradient(ellipse at 86% 75%, #9d477e 0%, transparent 42%),
+        linear-gradient(135deg, #181126, #31214e 62%, #181126);
+    min-height: 100vh;
+}
+
+.sponsorship-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    color: #fff2f2;
+}
+
+.sponsorship-page h2 {
+    color: #e8c2d3;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sponsorship-page p {
+    color: #e5d9ed;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* ========================================
+   SPONSORSHIP HERO
+======================================== */
+
+.sponsor-hero {
+    text-align: center;
+    padding: 60px 20px 80px;
+}
+
+.sponsor-eyebrow {
+    display: inline-block;
+    color: #e8c2d3;
+    background: rgba(223, 170, 195, 0.08);
+    border: 1px solid rgba(223, 170, 195, 0.3);
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.sponsor-hero h1 {
+    font-family: "Handjet", sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #DFAAC3 24.34%,
+        #F1C9DB 41.54%,
+        #D3B9E8 64.8%,
+        #997DC3 75.56%
+    );
+
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
 
-    font-family: 'Handjet', sans-serif;
-    font-style: normal;
-    font-size: clamp(4rem, 8vw, 10rem);
-
-    font-weight: 600;
-    line-height: 120%;
-    letter-spacing: 4.142px;
-    margin-top: 5rem;
-    text-align: center;
+    margin-bottom: 24px;
 }
 
-h2{ 
-    color: #e8c2d3;
- 
+.sponsor-hero p {
+    max-width: 750px;
+    margin: 0 auto 32px;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.sponsor-download-btn,
+.sponsor-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #e8c2d3, #b99bdc);
+    color: #241735;
+
     font-family: "Rasa", serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    font-size: clamp(2rem, 6vw, 5.3rem);
- 
-    justify-content: justify;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    padding: 15px 32px;
+    border-radius: 10px;
+
+    box-shadow: 0 6px 25px rgba(185, 155, 220, 0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.sponsor-download-btn:hover,
+.sponsor-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(185, 155, 220, 0.4);
+}
+
+.sponsor-download-btn:focus-visible,
+.sponsor-contact-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 5px;
+}
+
+
+/* ========================================
+   SPONSORSHIP BOOKLET
+======================================== */
+
+.sponsor-booklet {
+    margin-bottom: 90px;
+}
+
+.sponsor-booklet p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.booklet-viewer {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(211, 185, 232, 0.25);
+    border-radius: 18px;
+
+    padding: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.booklet-viewer iframe {
+    display: block;
+    width: 100%;
+    height: 800px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+
+/* ========================================
+   PARTNERSHIP BENEFITS
+======================================== */
+
+.sponsor-benefits {
+    margin-bottom: 90px;
+}
+
+.sponsor-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.sponsor-benefit-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(211, 185, 232, 0.2);
+    border-radius: 18px;
+
+    padding: 36px 24px;
     text-align: center;
- 
-    font-weight: 2000;
-    line-height: 100%;
-    letter-spacing: 5px;
- }
 
-h3{
-    color: #e8c2d3; 
+    backdrop-filter: blur(12px);
 
-    letter-spacing: 5px;
-    font-size: 1.8rem;
-    font-weight: bold;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-p{
-    color: #fff2f2;
-
-    font-size: clamp(0.875rem, 3vw, 1.5rem);
-    line-height: clamp(35px, 4vw, 50px);
-    letter-spacing: 2px;
-    text-align: center;
-    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(4rem, 10vw, 10rem);
+.sponsor-benefit-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(211, 185, 232, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-body{
-    background:radial-gradient(ellipse at 16% 20%,#653a91 0%,transparent 46%),
-              radial-gradient(ellipse at 86% 75%,#9d477e 0%,transparent 42%),
-              linear-gradient(135deg,#181126,#31214e 62%,#181126);
-    min-height: 100vh;
-}
-
-/* Containers */
-.content-container{
+.benefit-icon {
     display: flex;
-    flex-direction: column;
-
     justify-content: center;
     align-items: center;
 
-    width: 100%;
-    min-height: 100vh;
-    margin: 70px 0;
-} 
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
 
-a{
-    color: #d088a9;
+    background: rgba(211, 185, 232, 0.12);
+    border-radius: 16px;
+
+    font-size: 2rem;
 }
 
-img{
-    width: 60%;
-    height: 60%;
+.sponsor-benefit-card h3 {
+    color: #e8c2d3;
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.sponsor-benefit-card p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   SPONSORSHIP CONTACT
+======================================== */
+
+.sponsor-contact {
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(101, 58, 145, 0.35),
+        rgba(157, 71, 126, 0.2)
+    );
+
+    border: 1px solid rgba(211, 185, 232, 0.25);
+    border-radius: 24px;
+
+    padding: 60px 30px;
+}
+
+.sponsor-contact p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sponsorship-page {
+        padding: 60px 24px;
+    }
+
+    .sponsor-benefits-grid {
+        gap: 16px;
+    }
+
+    .sponsor-benefit-card {
+        padding: 28px 16px;
+    }
+
+    .booklet-viewer iframe {
+        height: 650px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .sponsor-benefits-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 30px auto 0;
+    }
+
+    .sponsor-hero {
+        padding: 40px 0 60px;
+    }
+
+    .sponsor-booklet,
+    .sponsor-benefits {
+        margin-bottom: 60px;
+    }
+
+    .booklet-viewer iframe {
+        height: 550px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .sponsorship-page {
+        padding: 40px 16px;
+    }
+
+    .sponsor-hero h1 {
+        letter-spacing: 1px;
+    }
+
+    .sponsor-download-btn,
+    .sponsor-contact-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 1.1rem;
+    }
+
+    .booklet-viewer {
+        padding: 6px;
+        border-radius: 12px;
+    }
+
+    .booklet-viewer iframe {
+        height: 450px;
+    }
+
+    .sponsor-contact {
+        padding: 40px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sponsor-benefit-card,
+    .sponsor-download-btn,
+    .sponsor-contact-btn {
+        transition: none;
+    }
 }
